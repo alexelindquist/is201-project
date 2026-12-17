@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fishkeeping & Common Aquarium Pets</title>
+    <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body>
+
+    <!-- Navigation Div -->
+    <div id="top" class="top-nav">
+        <a href="index.html">← Professional Résumé</a>
+        <a href="#popular-fish">Popular Fish</a>
+        <a href="#video-section">Video Guide</a>
+        <a href="#tableau-section">Data Explorer</a>
+        <a href="app.html">Dinosaur Guessing Game →</a>
+    </div>
+
+    <!-- Hero Div -->
+    <div class="hero-box">
+        <h1>Fishkeeping: Common Aquarium Pets</h1>
+        <p>A beginner-friendly guide to popular freshwater species, tank care, and aquatic ecosystems.</p>
+    </div>
+
+    <!-- Section 1: Nested Lists & Custom Image -->
+    <div id="popular-fish" class="content-section">
+        <h2>Top Freshwater Aquarium Pets</h2>
+        <p>Setting up a freshwater tank is one of the most rewarding hobbies. Below are some of the most popular aquarium fish along with what makes each one unique:</p>
+
+        <!-- Unordered list embedded inside an Ordered list -->
+        <ol>
+            <li><strong>Betta Fish (Siamese Fighting Fish)</strong>
+                <ul>
+                    <li>Minimum tank size: 5 gallons with a gentle filter and heater</li>
+                    <li>Known for vibrant flowing fins and bold personalities</li>
+                    <li>Best kept alone or with peaceful bottom dwellers like nerite snails</li>
+                </ul>
+            </li>
+            <li><strong>Neon Tetra</strong>
+                <ul>
+                    <li>Minimum tank size: 10–20 gallons</li>
+                    <li>Bright iridescent blue and red stripes that stand out against live plants</li>
+                    <li>Schooling fish—best kept in groups of 6 or more</li>
+                </ul>
+            </li>
+            <li><strong>Guppy</strong>
+                <ul>
+                    <li>Minimum tank size: 10 gallons</li>
+                    <li>Hardy, active livebearers available in dozens of tail shapes and colors</li>
+                    <li>Great for community tanks and beginner aquarists</li>
+                </ul>
+            </li>
+            <li><strong>Corydoras Catfish</strong>
+                <ul>
+                    <li>Minimum tank size: 20 gallons</li>
+                    <li>Peaceful bottom-dwelling scavengers that help keep substrate clean</li>
+                    <li>Social fish that thrive in small groups of 4–6</li>
+                </ul>
+            </li>
+        </ol>
+
+        <img class="fish-image"
+             src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Betta_splendens_crowntail.jpg/800px-Betta_splendens_crowntail.jpg"
+             alt="Vibrant Betta splendens aquarium fish">
+        <p class="caption">A Crowntail Betta (Betta splendens), one of the most popular freshwater aquarium pets.</p>
+    </div>
+
+    <!-- Section 2: Embedded YouTube Video -->
+    <div id="video-section" class="content-section">
+        <h2>Beginner Fishkeeping Video Guide</h2>
+        <p>Before adding fish, it is important to understand the nitrogen cycle and basic aquarium maintenance. Check out this video guide on getting started:</p>
+        <div class="video-container">
+            <iframe width="560" height="315"
+                    src="https://www.youtube.com/embed/vD420e61i5M"
+                    title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+            </iframe>
+        </div>
+        <p class="caption">Note: Embedded YouTube videos display properly once hosted online (e.g., via GitHub Pages).</p>
+    </div>
+
+    <!-- Section 3: Live Interactive Tableau Embed -->
+    <div id="tableau-section" class="content-section">
+        <h2>Interactive Data Visualization</h2>
+        <p>Explore this live, interactive Tableau Public visualization below. Hover over data points to inspect details:</p>
+        <div class="tableau-container">
+            <div class='tableauPlaceholder' id='viz1700000000000' style='position: relative; margin: 0 auto;'>
+                <noscript>
+                    <a href='#'>
+                        <img alt='Regional Data Dashboard' src='https://public.tableau.com/static/images/Re/RegionalSampleWorkbook/Flights/1_rss.png' style='border: none' />
+                    </a>
+                </noscript>
+                <object class='tableauViz' style='display:none;'>
+                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                    <param name='embed_code_version' value='3' />
+                    <param name='site_root' value='' />
+                    <param name='name' value='RegionalSampleWorkbook/Flights' />
+                    <param name='tabs' value='no' />
+                    <param name='toolbar' value='yes' />
+                    <param name='animate_transition' value='yes' />
+                    <param name='display_static_image' value='yes' />
+                    <param name='display_spinner' value='yes' />
+                    <param name='display_overlay' value='yes' />
+                    <param name='display_count' value='yes' />
+                    <param name='language' value='en-US' />
+                </object>
+            </div>
+            <script type='text/javascript'>
+                var divElement = document.getElementById('viz1700000000000');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                vizElement.style.width = '100%';
+                vizElement.style.height = '550px';
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+    </div>
+
+    <!-- Footer with On-Page Anchor -->
+    <div class="footer-box">
+        <p><a href="#top">↑ Back to Top</a></p>
+        <p>© 2026 Alex Lindquist | Built from scratch with HTML & CSS</p>
+    </div>
+
+</body>
+</html>

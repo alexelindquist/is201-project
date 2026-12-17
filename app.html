@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DinoGuess — Dinosaur Fact Guessing Game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c2f 0%, #2d5a43 50%, #1a2e25 100%);
+            color: #f4f7f5;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px;
+        }
+        .nav-bar {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .nav-bar a {
+            color: #cfe8d5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+        .nav-bar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .game-card {
+            background: #ffffff;
+            color: #1f2d26;
+            width: 100%;
+            max-width: 720px;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+        h1 {
+            margin: 0 0 6px 0;
+            color: #1e3c2f;
+            font-size: 32px;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #556b5f;
+            margin: 0 0 24px 0;
+            font-size: 15px;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #edf5f0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-weight: 700;
+            color: #1e3c2f;
+        }
+        .clue-box {
+            background: #f9fbfa;
+            border-left: 5px solid #2d5a43;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+            min-height: 92px;
+        }
+        .hint-box {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            color: #6d4c00;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            display: none;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        button.option-btn {
+            background: #eef4f0;
+            color: #1e3c2f;
+            border: 2px solid #b7d1c2;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        button.option-btn:hover:not(:disabled) {
+            background: #d9eadf;
+            border-color: #2d5a43;
+        }
+        button.option-btn.correct {
+            background: #2e7d32;
+            color: #ffffff;
+            border-color: #1b5e20;
+        }
+        button.option-btn.wrong {
+            background: #c62828;
+            color: #ffffff;
+            border-color: #8e0000;
+        }
+        button.option-btn:disabled {
+            cursor: default;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            background: #2d5a43;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .action-btn:hover {
+            background: #1e3c2f;
+        }
+        .action-btn.secondary {
+            background: #6c7c73;
+        }
+        .feedback {
+            font-weight: 700;
+            font-size: 16px;
+            min-height: 24px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        @media (max-width: 520px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <a href="scratch.html">← Back to Fishkeeping Page</a>
+        <a href="index.html">Professional Résumé →</a>
+    </div>
+
+    <div class="game-card">
+        <h1>DinoGuess</h1>
+        <p class="subtitle">Read the paleontology fact below and guess the dinosaur!</p>
+
+        <div class="stats">
+            <div>Score: <span id="score">0</span></div>
+            <div>Streak: <span id="streak">0</span></div>
+            <div>Question: <span id="qnum">1</span> / <span id="qtotal">8</span></div>
+        </div>
+
+        <div class="clue-box" id="clue">Loading fact...</div>
+        <div class="hint-box" id="hint"></div>
+        <div class="feedback" id="feedback"></div>
+
+        <div class="options-grid" id="options"></div>
+
+        <div class="controls">
+            <button class="action-btn secondary" id="hintBtn" onclick="showHint()">Show Hint</button>
+            <button class="action-btn" id="nextBtn" onclick="nextQuestion()" style="display:none;">Next Dinosaur →</button>
+            <button class="action-btn" id="restartBtn" onclick="restartGame()" style="display:none;">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        const dinos = [
+            {
+                name: "Tyrannosaurus rex",
+                fact: "Its bite force was strong enough to crush a car, and its teeth were the size of bananas—yet its arms were only about 3 feet long.",
+                hint: "Late Cretaceous • Carnivore • ~40 ft long"
+            },
+            {
+                name: "Triceratops",
+                fact: "This famous herbivore had a massive bony frill covering its neck and three sharp horns on its face for defense.",
+                hint: "Late Cretaceous • Herbivore • ~30 ft long"
+            },
+            {
+                name: "Velociraptor",
+                fact: "Despite how movies portray it, this feathered predator was only about the size of a large turkey and had a sickle-shaped claw on each foot.",
+                hint: "Late Cretaceous • Carnivore • ~6 ft long"
+            },
+            {
+                name: "Stegosaurus",
+                fact: "Easily recognized by two rows of diamond-shaped plates along its back and four sharp spikes on its tail—while its brain was about the size of a walnut.",
+                hint: "Late Jurassic • Herbivore • ~30 ft long"
+            },
+            {
+                name: "Brachiosaurus",
+                fact: "Unlike most long-necked sauropods, its front legs were longer than its back legs, giving it a giraffe-like posture to reach high treetops.",
+                hint: "Late Jurassic • Herbivore • ~85 ft long"
+            },
+            {
+                name: "Spinosaurus",
+                fact: "Recognized as the largest known carnivorous dinosaur, it had a huge sail on its back made of tall spines and spent much of its time hunting fish in water.",
+                hint: "Cretaceous • Carnivore/Piscivore • ~50 ft long"
+            },
+            {
+                name: "Ankylosaurus",
+                fact: "Built like a living tank, its body was covered in thick bony armor plates and its tail ended in a heavy bone club capable of breaking bones.",
+                hint: "Late Cretaceous • Herbivore • ~25 ft long"
+            },
+            {
+                name: "Parasaurolophus",
+                fact: "This duck-billed dinosaur sported a long, hollow crest curving back from its skull that paleontologists believe acted like a trombone to make loud calls.",
+                hint: "Late Cretaceous • Herbivore • ~31 ft long"
+            }
+        ];
+
+        let order = [];
+        let currentIdx = 0;
+        let score = 0;
+        let streak = 0;
+
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function startGame() {
+            order = shuffle(dinos);
+            currentIdx = 0;
+            score = 0;
+            streak = 0;
+            document.getElementById("score").textContent = score;
+            document.getElementById("streak").textContent = streak;
+            document.getElementById("qtotal").textContent = order.length;
+            document.getElementById("restartBtn").style.display = "none";
+            document.getElementById("hintBtn").style.display = "inline-block";
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const current = order[currentIdx];
+            document.getElementById("qnum").textContent = currentIdx + 1;
+            document.getElementById("clue").textContent = current.fact;
+            document.getElementById("hint").style.display = "none";
+            document.getElementById("hint").textContent = "Hint: " + current.hint;
+            document.getElementById("feedback").textContent = "";
+            document.getElementById("nextBtn").style.display = "none";
+
+            const distractors = shuffle(dinos.filter(d => d.name !== current.name)).slice(0, 3);
+            const choices = shuffle([current.name, ...distractors.map(d => d.name)]);
+
+            const optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+            choices.forEach(name => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.textContent = name;
+                btn.onclick = () => checkAnswer(btn, name, current.name);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function showHint() {
+            document.getElementById("hint").style.display = "block";
+        }
+
+        function checkAnswer(selectedBtn, chosen, correct) {
+            const buttons = document.querySelectorAll(".option-btn");
+            buttons.forEach(b => b.disabled = true);
+
+            const feedback = document.getElementById("feedback");
+            if (chosen === correct) {
+                selectedBtn.classList.add("correct");
+                score++;
+                streak++;
+                feedback.style.color = "#2e7d32";
+                feedback.textContent = "Correct! It's " + correct + ".";
+            } else {
+                selectedBtn.classList.add("wrong");
+                streak = 0;
+                buttons.forEach(b => {
+                    if (b.textContent === correct) b.classList.add("correct");
+                });
+                feedback.style.color = "#c62828";
+                feedback.textContent = "Not quite — that was " + correct + ".";
+            }
+
+            document.getElementById("score").textContent = score;
+            document.getElementById("streak").textContent = streak;
+
+            if (currentIdx < order.length - 1) {
+                document.getElementById("nextBtn").style.display = "inline-block";
+            } else {
+                document.getElementById("hintBtn").style.display = "none";
+                document.getElementById("restartBtn").style.display = "inline-block";
+                feedback.textContent += " Final score: " + score + " / " + order.length + "!";
+            }
+        }
+
+        function nextQuestion() {
+            currentIdx++;
+            loadQuestion();
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        startGame();
+    </script>
+</body>
+</html>
